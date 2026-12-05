@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting...</title>
+  <script>
+    (function () {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+
+      // 1. Android
+      if (/android/i.test(ua)) {
+        window.location.replace("https://example.com");
+        return;
+      }
+
+      // 2. iOS (iPhone, iPad, iPod)
+      // Note: Modern iPads in desktop mode report as Macintosh with touch points
+      if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+        window.location.replace("https://photos.app.goo.gl/Q1SFHRyxRE7NDDtV8");
+        return;
+      }
+
+      // 3. Windows
+      if (/Win/i.test(ua)) {
+        window.location.replace("https://photos.app.goo.gl/Q1SFHRyxRE7NDDtV8");
+        return;
+      }
+
+      // 4. macOS
+      if (/Mac/i.test(ua)) {
+        window.location.replace("https://photos.icloud.com/shared/album/06fBR4tsJn0LDevGgLt__g9_g");
+        return;
+      }
+
+      // 5. Linux
+      if (/Linux/i.test(ua)) {
+        window.location.replace("https://photos.app.goo.gl/Q1SFHRyxRE7NDDtV8");
+        return;
+      }
+
+      // Fallback for unrecognized OS
+      window.location.replace("https://photos.app.goo.gl/Q1SFHRyxRE7NDDtV8");
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting... <br>
+If you are not redirected automatically, <a href="https://photos.app.goo.gl/Q1SFHRyxRE7NDDtV8">click here for Android</a>.
+<br><a href="https://photos.icloud.com/shared/album/06fBR4tsJn0LDevGgLt__g9_g">click here for iOS</a>.
+</p>
+</body>
+</html>
